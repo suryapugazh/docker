@@ -1,0 +1,17 @@
+Writing all of these commands for building images and and containers and mapping them to host is just too much to do.
+But it's not the only way.
+We can improve or automate this process with Docker Compose and run everything our application needs to run through Docker using one small single command.
+
+DOCKER COMPOSE UP
+
+It's a tool that allows us to define and manage multicontainer Docker applications.
+It uses a YAML file to configure the services, networks, and volumes for our application, enabling us to run and scale the entire application with a single command.
+We don't have to run 10 command seperately to run 10 containers for one application.
+Docker also provide us with the CLI that generates these files for us.
+It's called Docker Init.
+Using docker init, we can initialize our application with all the files needed to dockerize it by specifying out tech choices.
+
+
+1. DOCKER INIT
+
+*make sure you are in project directory before running docker init

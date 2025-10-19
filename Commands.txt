@@ -1,0 +1,58 @@
+1. FROM
+    FROM image[:tags] [AS name]
+    Ex: FROM ubuntu:20.04
+
+2.  WORKDIR
+    WORKDIR /path/to/workdir
+    Ex: WORKDIR /app
+
+3. COPY
+    COPY [--chown=<user>:<group>] <src>...<dest>
+    Ex: COPY . /app
+
+4. RUN
+    RUN <command>
+    Ex: RUN npm run dev
+
+5. EXPOSE
+    EXPOSE <port> [<port>/<protocol>...]
+    Ex: EXPOSE 3000
+
+6. ENV
+    ENV KEY=value
+    Ex: NODE_ENV=production
+
+7. ARG
+    ARG <name>[=default value]
+    Ex: ARG NODE_VERSION=20
+
+8. VOLUME
+    VOLUME ["/data"]
+    Ex: VOLUME /myvol
+
+9. CMD
+    CMD ["npm", "run", "dev"]
+    CMD npm run dev
+
+10. ENTRYPOINT
+    CMD ["executable", "param1", "param2"]
+    CMD command param1 param2
+
+
+
+
+
+======================Q&A=============================
+1. Isn't ENTRYPOINT the same as CMD?
+    ENTRYPOINT != CMD, not really
+    Both ENTRYPOINT and CMD are instructions in Docker to defining default command to run when a container starts.
+
+    Key Difference:
+    CMD:
+        - Flexible, can be overriden.
+        - It's Default Executable
+    ENTRYPOINT:
+        - Can't be overriden
+        - Fixed starting point
+    
+    If both are used, CMD arguments will be passed to entry point. 

@@ -1,0 +1,160 @@
+How does Docker Works?
+    2 Concepts in Docker:
+        Images
+        Containers
+
+Images:
+    1. Lightweight
+    2. Standalone
+    3. Executedable Package
+
+    It has everything to run a piece of software:
+        1. Code
+        2. Runtime
+        3. Libraries
+        4. System Tools and Even an Operating System
+
+Containers:
+    It is a Runnable Instance of a Docker Image.
+    It respresents Execution Environment for specific application, includes:
+        1. Code
+        2. Runtime
+        3. Libraries
+        4. System Tools and Even an Operating System
+    included in the Docker Image.
+    We can run multiple containers from a single image.
+
+Docker Volume:
+    It is a Persistent data storage mechanism that allows data to be shared between a Docker container and the host machine which is usually a computer or a server or even among multiple containers.
+    
+    Think of it as a shared folder or a storage compartment that exists outside the container.
+
+Docker Network:
+    It is a communication channel that enables different Docker containers to talk to each other or with the external world.
+    Share Information and Services
+
+Docker Workflow
+    Distributed into three parts:
+        Docker Client
+            User Interface for interacting with Docker.
+
+        Docker Host (Deamon)
+            Background process responsible for managing containers on the host system. It listens for Docker Client commands, create and manages containers, buikd images and other Docker related Tasks.
+
+        Docker Registry (Hub)
+            A centralized repository of Docker images. It hosts both public and private registries or packages.
+
+            Docker is to Docker Hub.
+            Analogy: Git is to GitHub.
+
+Make sure to download Docker:
+https://www.docker.com/products/docker-desktop/
+
+#######################################-----Working-----############################
+
+0. Checking Docker Version
+    DOCKER --VERSION
+
+1. Pull Docker Image From Docker Hub(online open repos)
+    DOCKER PULL HELLO-WORLD     (works only in powershell)
+
+2. To see pulled docker images from Docker Hub or local images too
+    DOCKER IMAGES
+
+3. To run docker image loclly, type
+    DOCKER RUN HELLO-WORLD
+
+4. To see how many docker containers running currently
+    DOCKER PS          # PS -> Process Status
+
+5. To see how many docker containers ran in past
+    DOCKER PS -A       # -a -> list all Containers
+
+6. To Run node in docker container
+    DOCKER RUN NODE
+
+    DOCKER START <CONTAINER-NAME OR CONTAINER-ID>
+        But it won't work, the cmd should be changed to NodeJS Command-Line Interface, but this command won't do that.
+    
+    To Run NodeJS CLI in Docker Container, we should Run Image with "-it" argument when intializing image.
+    But This will create new container every time, to run NodeJS CLI with existing container, do SETP 9
+    DOCKER RUN -IT NODE     # I -> Interactive, # T -> TTY (pseudo-terminal).
+        By runnign this, we can run JavaScript Interactively in cmd.
+
+7. To run docker container
+    DOCKER START <CONTAINER-NAME OR CONTAINER-ID>
+
+8. To stop docker container
+    DOCKER STOP <CONTAINER-NAME OR CONTAINER-ID> (or) FIRST 3 CHARS OF ID
+
+9. To execute existing container
+    DOCKER EXEC -IT <CONTAINER-NAME OR CONTAINER-ID> <COMMAND>
+    Example: docker exec -it interesting_lewin node
+
+10. To name a container
+    DOCKER RUN --NAME <CONTAINER-NAME> IMAGE-NAME
+
+11. To rename a container
+    DOCKER RENMAE <OLD-CONTAINER-NAME> <NEW-CONTAINER-NAME>
+
+12. To delete a container (It'll delete containers that aren't
+    running,  which is stopped containers)
+    DOCKER CONTAINER PRUNE
+
+13. To copy files form host to docker container
+    Alpine -> a Lightweight Operating System
+
+    A. DOCKER PULL ALPINE   # pull image from docker hub
+    B. DOCKER RUN -IT --NAME MY_ALPINE_CONTAINER ALPINE # create container with apline image with custom name.
+    C. DOCKER CP .\my-example.txt MY_ALPINE_CONTAINER:EXAMPLE.TXT   # copy file to home directory of custom container of alpine image
+    C. DOCKER CP .\my-example.txt MY_ALPINE_CONTAINER:/VAR/EMPTY/EXAMPLE.TXT   #  copy file to specific directory
+
+14. To copy files form docker container to host
+
+    A. DOCKER CP MY_ALPINE_CONTAINER:/VAR/EMPTY/EXAMPLE.TXT ./EXAMPLE_COPY.TXT
+
+15. To Push locally created image to Docker Hub
+    A. DOCKER TAG <LOCAL-IMAGE-NAME> <DOCKER-HUB-IMAGE-WITH-USERNAME>:<TAG eg.LATEST>   # stage an image
+    B. DOCKER PUSH <DOCKER-HUB-IMAGE-WITH-USERNAME>:<TAG eg.LATEST>
+
+16. Pull and Run our uploaded Docker Hub Image
+    A. DOCKER PULL <DOCKER-HUB-IMAGE-WITH-USERNAME>:<TAG eg.LATEST>
+    B. DOCKER RUN <DOCKER-HUB-IMAGE-WITH-USERNAME> (or)
+    C. DOCKER RUN -IT <DOCKER-HUB-IMAGE-WITH-USERNAME>
+
+#######################################-----Understanding-----############################
+
+Analogy
+Container -> Mini OS
+
+-----------------------------------------------
+docker start interesting_lewin | <DOCKER-CONTAINER-NAME>
+docker exec -it interesting_lewin | <DOCKER-CONTAINER-NAME> /bin/bash
+
+/bin/bash -> BASH is CLI of Linux which is Container's OS, hence each container itself a Mini OS
+
+to access node executable, go-to
+cd /usr/local/bin
+ls
+
+
+
+
+=============================================================
+How to listen port that running in Docker Container?
+    DOCKER RUN -P 5173:5173 | <PORT:PORT> <DOCKER-IMAGE>
+
+How to make docker automaticaly build when make changes in code in host?
+    DOCKER RUN -P 5173:5173 | <PORT:PORT> -V "$(pwd):/app" <DOCKER-IMAGE>
+
+    v - volume, we create volume that's gonna keep track all of those changes
+    pwd - current/print working directory in local machine
+    app - make changes to app in running container
+
+    We tell docker to mount the current working directory where we run the docker run command into the app directory inside the container.
+
+    This means that our local code linked to the container and any changes we make locally will be imediately reflected inside the running container.
+
+    We do this to ensure that the volume mount is available in its container.
+    So now when we run the container, it will use the existing node_modules from the named volume and any changes in the dependencies won't require a reinstall when starting a container.
+    This is particularly useful in development scenarios where frequently start and stop containers during code changes.

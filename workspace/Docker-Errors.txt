@@ -1,0 +1,40 @@
+Error NO: 1
+Docker Hub’s CDN issue for that specific image.
+
+Error WHEN:
+    DOCKER PULL NODE
+
+ERROR:
+    failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com/registry-v2/docker/registry/v2/blobs/sha256/5f/5fb1b35a6fc14463ada297f3f0605409cbfe29368b38fd5d1e41f7dcf29bb6fb/data?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=f1baa2dd9b876aeb89efebbfc9e5d5f4%2F20251018%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20251018T052847Z&X-Amz-Expires=1200&X-Amz-SignedHeaders=host&X-Amz-Signature=4c26084f45f18a266d37a7ec92a954149321460f5fc0f4fb202bd8c2baca4ecc": dialing docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com:443 container via direct connection because static system has no HTTPS proxy: connecting to docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com:443: dial tcp: lookup docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com: no such host
+
+The Problem:
+    Docker Hub’s CDN issue for that specific image.
+
+The Solution:
+    Add this key-value pair of mirror link of Docker Hub's DNS to Docker Engine Config file, by going:
+    Docker Desktop → Settings → Docker Engine.
+    {
+        "registry-mirrors": ["https://mirror.gcr.io"]
+    }
+    
+The Config File Should Look Like:
+{
+  "builder": {
+    "gc": {
+      "defaultKeepStorage": "20GB",
+      "enabled": true
+    }
+  },
+  "dns": [
+    "8.8.8.8",
+    "1.1.1.1"
+  ],
+  "registry-mirrors": ["https://mirror.gcr.io"],
+  "experimental": false
+}
+
+In Addition:
+    You can add Google and Cloudflare DNS to get Fast and Privacy access:
+    {
+        "dns": [ "8.8.8.8", "1.1.1.1" ]
+    }

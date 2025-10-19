@@ -1,0 +1,18 @@
+name:
+    workflow/job title
+on:
+    defines triggers (push, PR, schedule)
+jobs:
+    defines jobs, their OS, and steps
+steps:
+    sequential commands or actions
+run:
+    shell commands to execute
+uses:
+    use prebuilt actions
+with:
+    pass params to actions
+env:
+    set environment variable
+needs:
+    make one job depend on another
